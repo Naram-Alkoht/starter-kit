@@ -1,4 +1,4 @@
-- when answer me, give me a little bit of context, talk in ASD-STE100 Simplified Technical English, and use the ubiquitous language from docs/CONTEXT.md
+- when answer me, give me a little bit of context, talk in ASD-STE100 Simplified Technical English, and use the ubiquitous language from docs/GLOSSARY.md
 - don't run browser tests if anything need to be checked visually asked me to check and confirm manually
 - don't run npm run build , it's local development and composer dev is already active with vite running
 - I'm using bun in this project not npm
@@ -25,3 +25,19 @@ A ticket that adds a model isn't finished until that model has its factory and i
     - One class, `Database\Seeders\Images\UnsplashImages`, returns the photo's local file. The first run downloads it into `storage/app/private/seed-images/<id>.jpg`. Every later run, including every `migrate:fresh --seed`, uses that file and makes no download. The cache is not in git, so each machine downloads once.
     - Seeders copy the file to the model's storage and keep the cache file (media library: `preservingOriginal()`). If the media library is used, `DemoSeeder` runs `media-library:clean` first, so `migrate:fresh` leaves no orphan files.
 - **Tests never download.** The base `TestCase` calls `Http::preventStrayRequests()`; tests fake Unsplash with `Http::fake()`.
+
+## Panel language
+
+- The panel is in Arabic (default) and English, listed once in `config('app.supported_locales')`. Every label, heading, button and message the project adds is a translation key with an Arabic and an English value in `lang/ar` and `lang/en`. Never hard-code Arabic or English text in a resource, page or form.
+
+## Panel forms: sections and tabs
+
+Every field in a Filament form or infolist (a resource, a page, a settings page, an action modal) sits inside a `Section` or a `Tab`. No field is placed directly in the schema.
+
+- **A section has a title only,** a translation key. No `->description()`, no `->icon()`, no `->aside()`.
+- **Group by meaning,** for the person who fills in the form: one section per topic (e.g. "Contact", "App version"), never one section per field type. A section holds the fields Staff change together. Put the most important or required section first.
+- **Arrange the sections on a grid:** the schema has `->columns(2)`. A section with long text, a repeater or an editor spans the full width (`->columnSpanFull()`); two short sections sit side by side.
+- **Modals:** use `->compact()` sections, and keep the modal to two or three sections.
+- **Tabs:** use `Tabs` when a form has more than about four sections, or when its groups are separate jobs (e.g. content and its media). Each tab has a translated label and can contain sections.
+- **Inside a section:** short fields side by side with `->columns(2)`; long text, repeaters and editors at full width.
+- Add helper text to a field only where a rule isn't obvious (a format, what an empty value means), and a placeholder that shows an example value.

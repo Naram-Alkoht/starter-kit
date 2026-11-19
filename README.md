@@ -30,7 +30,7 @@ Run these in PowerShell. Replace `client` with the project's name.
 2. Edit `.env`: `APP_NAME`, `DB_CONNECTION=mysql` and the `DB_*` values. Create the database, then run `php artisan migrate`.
 3. Edit `phpunit.xml`: change `starter_kit_test` to `client_test`. The tests use MySQL with the credentials from `.env`.
 4. Serve it: `herd link client --secure`.
-5. Read `.ai/guidelines/custom.md` and change what differs for this client. Run `php artisan boost:update` after an edit.
+5. Read `.ai/guidelines/CUSTOM.md` and change what differs for this client. Run `php artisan boost:update` after an edit.
 6. Create the admin user: `php artisan make:filament-user`. The panel is at `/admin`.
 7. Check everything: `composer test`.
 8. `git init`, then the first commit.
