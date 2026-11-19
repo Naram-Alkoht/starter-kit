@@ -35,8 +35,8 @@ Run these in PowerShell. Replace `client` with the project's name.
 7. Check everything: `composer test`.
 8. `git init`, then the first commit.
 
-If the app goes into a monorepo subfolder, add a `paths:` filter to `.github/workflows/tests.yml`.
-
 ## Changing the kit
 
 Edit the files here, commit and push. Bump a major version (for example Filament) in `composer.json` by hand.
+
+`CLAUDE.md` is an empty file, tracked with `git add -f` because `.gitignore` ignores it. It must exist when Boost installs, so Boost writes its guidelines for Claude Code into `CLAUDE.md` and not only into `AGENTS.md`. In a new project it stays out of git. Never commit Boost's content into the kit's copy.

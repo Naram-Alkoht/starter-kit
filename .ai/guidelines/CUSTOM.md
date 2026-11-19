@@ -1,4 +1,8 @@
-- when answer me, give me a little bit of context, talk in ASD-STE100 Simplified Technical English, and use the ubiquitous language from docs/GLOSSARY.md
+## Project rules
+
+Code rules for this project. Add new rules here. After a change, run `php artisan boost:update`.
+
+- when answer me, give me a little bit of context, talk in ASD-STE100 Simplified Technical English, and use the ubiquitous language from GLOSSARY.md
 - don't run browser tests if anything need to be checked visually asked me to check and confirm manually
 - don't run npm run build , it's local development and composer dev is already active with vite running
 - I'm using bun in this project not npm
