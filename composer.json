@@ -74,11 +74,18 @@
             "Composer\\Config::disableProcessTimeout",
             "@test"
         ],
-        "test:unit": "powershell -Command \"$env:XDEBUG_MODE='coverage'; pest --parallel --coverage --min=90.0\"",
+        "test:all": "pest --parallel --processes=8",
+        "test:coverage": "powershell -Command \"$env:XDEBUG_MODE='coverage'; pest --parallel --processes=8 --coverage --min=90.0\"",
         "test:types": "phpstan",
         "test": [
             "@test:type-coverage",
-            "@test:unit",
+            "@test:all",
+            "@test:lint",
+            "@test:types"
+        ],
+        "test:deploy": [
+            "@test:type-coverage",
+            "@test:coverage",
             "@test:lint",
             "@test:types"
         ],

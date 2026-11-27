@@ -30,11 +30,17 @@ When Naram asks for a ticket's commit, set its `Status: done` in that same commi
 
 ## Writing tests
 
-Write the smallest set of tests that shows the app works and reaches the coverage minimum of `composer test`.
+Write the smallest set of tests that shows the app works and reaches the coverage minimum of `composer test:deploy`.
 
 - One test for each behavior or decision. Don't add a second test that catches the same defect.
 - Cases that differ only in their input go in one test (a dataset or several `expect()`s), not one test each.
 - Don't test framework behavior or repeat a declaration's text. Test what this project configures through what it does.
+
+## Running tests
+
+- `composer test` runs every test **without coverage** (`test:all`), plus type coverage, lint and PHPStan. This is the check after a ticket.
+- Coverage (minimum 90%) runs only in `composer test:deploy`, and only Naram runs it, by hand, before a deploy. Never run coverage yourself.
+- Run Pest in parallel with `--processes=8`, not the default: on Naram's laptop it is about two times faster.
 
 ## Manual test steps
 
